@@ -1,0 +1,11 @@
+road_id,location,speed_limit,avg_speed,traffic_density,visibility,road_condition,accident_history
+R001,Coimbatore Rural,60,85,High,Low,Poor,High
+R002,Pollachi Highway,80,72,Medium,High,Good,Low
+R003,Avinashi Road,60,95,High,Medium,Fair,Medium
+R004,Mettupalayam Road,50,65,Medium,Low,Poor,High
+R005,Tiruppur Highway,80,88,Low,High,Good,Low
+R006,Palakkad Road,60,78,High,Low,Fair,Medium
+R007,Sathyamangalam Road,50,45,Low,High,Good,Low
+R008,Udumalpet Road,60,90,Medium,Medium,Poor,High
+R009,Chennai Highway,60.0,95.0,High,Low,Poor,High
+R010,Test Highway,60.0,90.0,High,Low,Poor,High

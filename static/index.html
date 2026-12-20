@@ -1,0 +1,710 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101310">
+    <title>SAFE//SIGNAL &#8212; Road Intelligence</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="grain"></div>
+
+    <header class="topbar">
+        <a class="brand" href="#">
+            <span class="brand-mark">S<span>+</span></span>
+            <span>SAFE<span class="brand-light">//</span>SIGNAL</span>
+        </a>
+
+        <div class="top-status">
+            <span class="pulse"></span>
+            ROAD INTELLIGENCE SYSTEM
+        </div>
+
+        <div class="top-right">
+            <span class="system-time" id="clock">00:00:00</span>
+            <span class="system-label">IND / LOCAL</span>
+        </div>
+    </header>
+
+    <main class="workspace">
+
+        <section class="intro">
+            <div>
+                <p class="eyebrow">FIELD OPERATIONS / 001 &#8212; ROAD SAFETY</p>
+                <h1>See the risk.<br><span>Change the road.</span></h1>
+                <p class="intro-copy">
+                    An intelligence layer for identifying dangerous road
+                    conditions and prioritising interventions.
+                </p>
+            </div>
+
+            <div class="intro-index">
+                <span>MISSION STATUS</span>
+                <strong>ACTIVE<span class="active-dot"></span></strong>
+                <small>SAFETY MONITORING / INDIA</small>
+            </div>
+        </section>
+
+        <section class="signal-strip">
+            <div class="strip-item">
+                <span class="strip-label">NETWORK COVERAGE</span>
+                <strong id="road-count">--</strong>
+                <span class="strip-unit">ROAD SEGMENTS</span>
+            </div>
+            <div class="strip-item">
+                <span class="strip-label">CRITICAL ZONES</span>
+                <strong class="orange" id="critical-count">--</strong>
+                <span class="strip-unit">REQUIRING ATTENTION</span>
+            </div>
+            <div class="strip-item">
+                <span class="strip-label">AVERAGE RISK</span>
+                <strong id="average-risk">--</strong>
+                <span class="strip-unit">OUT OF 100</span>
+            </div>
+            <div class="strip-item">
+                <span class="strip-label">LAST ANALYSIS</span>
+                <strong class="small-value" id="last-analysis">PENDING</strong>
+                <span class="strip-unit">SYSTEM RECORD</span>
+            </div>
+        </section>
+
+        <section class="analysis-layout">
+
+            <div class="map-panel">
+                <div class="panel-heading">
+                    <div>
+                        <span class="eyebrow">01 / SPATIAL INTELLIGENCE</span>
+                        <h2>Risk terrain</h2>
+                    </div>
+                    <span class="live-tag"><span class="pulse"></span> DATA VIEW</span>
+                </div>
+
+                <div class="terrain" id="terrain">
+                    <div class="terrain-grid"></div>
+                    <div class="terrain-label label-a">ZONE / A</div>
+                    <div class="terrain-label label-b">ZONE / B</div>
+                    <div class="terrain-label label-c">ZONE / C</div>
+
+                    <svg class="road-art" viewBox="0 0 700 400"
+                         preserveAspectRatio="none" aria-label="Abstract road network">
+                        <path class="road-shadow"
+                              d="M-20 320 L145 230 L250 265 L380 120 L510 170 L720 35"/>
+                        <path class="road-line"
+                              d="M-20 320 L145 230 L250 265 L380 120 L510 170 L720 35"/>
+                        <path class="road-secondary"
+                              d="M100 420 L180 290 L250 265 L300 40"/>
+                        <path class="road-secondary"
+                              d="M250 265 L400 330 L560 260 L720 300"/>
+                        <path class="road-secondary"
+                              d="M380 120 L420 20"/>
+                        <path class="road-secondary"
+                              d="M510 170 L600 380"/>
+                    </svg>
+
+                    <div id="risk-map-markers" class="risk-map-markers"></div>
+                    <div class="terrain-footer">
+                        <span>NETWORK SCHEMATIC</span>
+                        <span>NOT A GEOGRAPHIC MAP</span>
+                    </div>
+                </div>
+
+                <div class="map-legend">
+                    <span><i class="legend-dot critical"></i> CRITICAL</span>
+                    <span><i class="legend-dot high"></i> HIGH</span>
+                    <span><i class="legend-dot moderate"></i> MODERATE</span>
+                    <span><i class="legend-dot low"></i> LOW</span>
+                </div>
+                <div class="road-detail-panel" id="road-detail-panel">
+                    <div class="road-detail-heading">
+                        <div>
+                            <span class="eyebrow">LIVE ROAD PROFILE</span>
+                            <h3 id="detail-road-name">Select a road</h3>
+                            <span id="detail-road-id">AWAITING SELECTION</span>
+                        </div>
+                        <div class="detail-risk" id="detail-risk">
+                            <strong id="detail-risk-score">--</strong>
+                            <span id="detail-risk-level">NO DATA</span>
+                        </div>
+                    </div>
+
+                    <div class="road-detail-grid">
+                        <div class="detail-metric">
+                            <span>SPEED LIMIT</span>
+                            <strong id="detail-speed-limit">--</strong>
+                            <small>km/h</small>
+                        </div>
+                        <div class="detail-metric">
+                            <span>AVERAGE SPEED</span>
+                            <strong id="detail-average-speed">--</strong>
+                            <small>km/h</small>
+                        </div>
+                        <div class="detail-metric">
+                            <span>TRAFFIC DENSITY</span>
+                            <strong id="detail-traffic">--</strong>
+                        </div>
+                        <div class="detail-metric">
+                            <span>VISIBILITY</span>
+                            <strong id="detail-visibility">--</strong>
+                        </div>
+                        <div class="detail-metric">
+                            <span>ROAD CONDITION</span>
+                            <strong id="detail-condition">--</strong>
+                        </div>
+                        <div class="detail-metric">
+                            <span>ACCIDENT HISTORY</span>
+                            <strong id="detail-accidents">--</strong>
+                        </div>
+                    </div>
+
+                    <div class="detail-recommendation">
+                        <span class="eyebrow">RECOMMENDED SAFETY ACTIONS</span>
+                        <div id="detail-actions">
+                            Select a road to view recommended actions.
+                        </div>
+                    </div>
+                    <button type="button" class="submit-button"
+                            id="create-directive-from-road">
+                        CREATE FIELD DIRECTIVE FROM THIS ROAD <span>&#8599;</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="priority-panel">
+                <div class="panel-heading">
+                    <div>
+                        <span class="eyebrow">02 / PRIORITY QUEUE</span>
+                        <h2>Danger index</h2>
+                    </div>
+                    <span class="panel-count" id="queue-count">00</span>
+                </div>
+
+                <div id="road-list" class="road-list">
+                    <p class="empty-state">Awaiting road intelligence...</p>
+                </div>
+
+                <button class="text-action" id="analyse-button">
+                    RUN NEW ANALYSIS <span>&#8599;</span>
+                </button>
+            </div>
+
+        </section>
+
+        <section class="bottom-layout">
+            <div class="intervention-panel">
+                <span class="eyebrow">03 / RESPONSE INTELLIGENCE</span>
+                <h2>From detection<br>to <span>intervention.</span></h2>
+                <p>
+                    Identify the factors contributing to road risk and
+                    prioritise practical safety measures.
+                </p>
+                <div id="recommendations" class="recommendations">
+                    <p>Select a road from the priority queue to inspect its risk factors.</p>
+                </div>
+            </div>
+
+            <div class="register-panel">
+                <span class="eyebrow">04 / FIELD DATA ENTRY</span>
+                <h2>Register a road.</h2>
+                <p>Add a road segment for assessment.</p>
+
+                <form id="road-form">
+                    <label>ROAD ID
+                        <input name="road_id" placeholder="R010" required>
+                    </label>
+                    <label>LOCATION
+                        <input name="location" placeholder="Road / area name" required>
+                    </label>
+                    <div class="form-row">
+                        <label>SPEED LIMIT
+                            <input name="speed_limit" type="number" min="1" placeholder="60" required>
+                        </label>
+                        <label>AVG. SPEED
+                            <input name="avg_speed" type="number" min="0" placeholder="75" required>
+                        </label>
+                    </div>
+                    <div class="form-row">
+                        <label>TRAFFIC
+                            <select name="traffic_density">
+                                <option>Low</option><option selected>Medium</option><option>High</option>
+                            </select>
+                        </label>
+                        <label>VISIBILITY
+                            <select name="visibility">
+                                <option>High</option><option selected>Medium</option><option>Low</option>
+                            </select>
+                        </label>
+                    </div>
+                    <div class="form-row">
+                        <label>ROAD CONDITION
+                            <select name="road_condition">
+                                <option>Good</option><option selected>Fair</option><option>Poor</option>
+                            </select>
+                        </label>
+                        <label>ACCIDENT HISTORY
+                            <select name="accident_history">
+                                <option>Low</option><option selected>Medium</option><option>High</option>
+                            </select>
+                        </label>
+                    </div>
+                    <button class="submit-button" type="submit">
+                        ADD TO INTELLIGENCE NETWORK <span>&#8599;</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <section class="operations-section" id="intervention-operations">
+            <div class="operations-heading">
+                <div>
+                    <p class="eyebrow">05 / INTERVENTION OPERATIONS</p>
+                    <h2>Turn intelligence into <span>action.</span></h2>
+                    <p class="operations-description">
+                        Track proposed safety measures, assign priorities and monitor field progress.
+                    </p>
+                </div>
+                <div class="operations-live">
+                    <span></span> LIVE ACTION REGISTER
+                </div>
+            </div>
+
+            <div class="operations-metrics">
+                <div class="operation-metric">
+                    <span>TOTAL ACTIONS</span>
+                    <strong id="intervention-total">00</strong>
+                </div>
+                <div class="operation-metric">
+                    <span>PENDING</span>
+                    <strong id="intervention-pending">00</strong>
+                </div>
+                <div class="operation-metric">
+                    <span>IN PROGRESS</span>
+                    <strong id="intervention-progress">00</strong>
+                </div>
+                <div class="operation-metric">
+                    <span>COMPLETED</span>
+                    <strong id="intervention-completed">00</strong>
+                </div>
+            </div>
+
+            <div class="operations-layout">
+                <div class="operation-form-panel">
+                    <p class="eyebrow">NEW FIELD DIRECTIVE / 001</p>
+                    <h3>Register an intervention.</h3>
+                    <p>Convert an identified road risk into a trackable safety action.</p>
+
+                    <form id="intervention-form">
+                        <label>ROAD SEGMENT
+                            <select name="road_id" id="intervention-road" required>
+                                <option value="">SELECT ROAD</option>
+                            </select>
+                        </label>
+
+                        <label>RECOMMENDED ACTION
+                            <input name="intervention"
+                                   placeholder="e.g. Install speed-calming measures"
+                                   required>
+                        </label>
+
+                        <label>PRIORITY LEVEL
+                            <select name="priority" required>
+                                <option value="CRITICAL">CRITICAL</option>
+                                <option value="HIGH">HIGH</option>
+                                <option value="MODERATE">MODERATE</option>
+                                <option value="LOW">LOW</option>
+                            </select>
+                        </label>
+
+                        <label>FIELD NOTES
+                            <textarea name="notes"
+                                      rows="3"
+                                      placeholder="Reason for intervention or implementation notes"></textarea>
+                        </label>
+
+                        <button class="submit-button" type="submit">
+                            CREATE FIELD DIRECTIVE <span>&#8599;</span>
+                        </button>
+                    </form>
+                </div>
+
+                <div class="operation-register-panel">
+                    <div class="operation-register-heading">
+                        <div>
+                            <p class="eyebrow">ACTIVE / ARCHIVED DIRECTIVES</p>
+                            <h3>Intervention register.</h3>
+                        </div>
+                        <button type="button" class="operation-refresh"
+                                id="refresh-interventions">&#8635; REFRESH</button>
+                    </div>
+
+                    <div id="intervention-list" class="intervention-list">
+                        <p class="empty-state">Loading intervention records...</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section class="safety-analytics-section" id="safety-impact-analytics">
+    <div class="safety-analytics-heading">
+        <div>
+            <p class="eyebrow">06 / SAFETY IMPACT & PERFORMANCE</p>
+            <h2>From action to <span>accountability.</span></h2>
+            <p class="safety-analytics-description">
+                Monitor intervention progress and evaluate how safety actions
+                are distributed across the road network.
+            </p>
+        </div>
+
+        <div class="analytics-live-indicator">
+            <span></span> LIVE REGISTER DATA
+        </div>
+    </div>
+
+    <div class="safety-analytics-metrics">
+        <article class="safety-metric">
+            <span>TOTAL DIRECTIVES</span>
+            <strong id="impact-total">00</strong>
+            <small>All registered interventions</small>
+        </article>
+
+        <article class="safety-metric">
+            <span>COMPLETION RATE</span>
+            <strong id="impact-completion">0%</strong>
+            <small>Share of completed directives</small>
+        </article>
+
+        <article class="safety-metric">
+            <span>CRITICAL PRIORITY</span>
+            <strong id="impact-critical">00</strong>
+            <small>Critical-priority directives</small>
+        </article>
+
+        <article class="safety-metric">
+            <span>ACTIVE WORK</span>
+            <strong id="impact-active">00</strong>
+            <small>Pending and in-progress actions</small>
+        </article>
+    </div>
+
+    <div class="safety-analytics-grid">
+        <article class="analytics-panel">
+            <div class="analytics-panel-heading">
+                <div>
+                    <p class="eyebrow">EXECUTION STATUS</p>
+                    <h3>Directive distribution.</h3>
+                </div>
+                <span class="analytics-tag">LIVE</span>
+            </div>
+
+            <div class="impact-status-bar" id="impact-status-bar">
+                <span class="impact-pending"></span>
+                <span class="impact-progress"></span>
+                <span class="impact-completed"></span>
+            </div>
+
+            <div class="impact-legend">
+                <div>
+                    <span class="legend-dot pending-dot"></span>
+                    PENDING
+                    <strong id="impact-pending">00</strong>
+                </div>
+
+                <div>
+                    <span class="legend-dot progress-dot"></span>
+                    IN PROGRESS
+                    <strong id="impact-progress">00</strong>
+                </div>
+
+                <div>
+                    <span class="legend-dot completed-dot"></span>
+                    COMPLETED
+                    <strong id="impact-completed">00</strong>
+                </div>
+            </div>
+
+            <div class="impact-completion-track">
+                <div>
+                    <span>IMPLEMENTATION PROGRESS</span>
+                    <strong id="impact-progress-label">0%</strong>
+                </div>
+                <div class="impact-track">
+                    <span id="impact-progress-fill"></span>
+                </div>
+            </div>
+        </article>
+
+        <article class="analytics-panel">
+            <div class="analytics-panel-heading">
+                <div>
+                    <p class="eyebrow">NETWORK PERFORMANCE</p>
+                    <h3>Road-wise interventions.</h3>
+                </div>
+                <span class="analytics-tag">ROAD DATA</span>
+            </div>
+
+            <div id="impact-road-list" class="impact-road-list">
+                <p class="empty-state">Loading road performance...</p>
+            </div>
+        </article>
+    </div>
+
+    <p class="analytics-footnote">
+        PERFORMANCE METRICS ARE BASED ON REGISTERED DIRECTIVE STATUSES.
+        THEY DO NOT REPRESENT MEASURED ACCIDENT REDUCTION.
+    </p>
+</section>
+<section class="speed-compliance-section" id="speed-compliance">
+    <div class="speed-heading">
+        <div>
+            <p class="eyebrow">07 / SPEED COMPLIANCE</p>
+            <h2>Every kilometre <span>counts.</span></h2>
+            <p class="speed-description">
+                Identify roads where average traffic speed exceeds the posted speed limit.
+            </p>
+        </div>
+        <div class="speed-live-indicator">
+            <span></span> LIVE ROAD DATA
+        </div>
+    </div>
+
+    <div class="speed-metrics">
+        <article class="speed-metric">
+            <p>ROADS MONITORED</p>
+            <strong id="speed-total">--</strong>
+            <span>Road segments assessed</span>
+        </article>
+
+        <article class="speed-metric">
+            <p>ABOVE SPEED LIMIT</p>
+            <strong id="speed-violations">--</strong>
+            <span>Average speed exceeds limit</span>
+        </article>
+
+        <article class="speed-metric">
+            <p>WITHIN SPEED LIMIT</p>
+            <strong id="speed-compliant">--</strong>
+            <span>Average speed at or below limit</span>
+        </article>
+
+        <article class="speed-metric">
+            <p>ROAD COMPLIANCE</p>
+            <strong id="speed-rate">--</strong>
+            <span>Share of roads within limit</span>
+        </article>
+    </div>
+
+    <div class="speed-analysis-panel">
+        <div class="speed-panel-heading">
+            <div>
+                <p class="eyebrow">NETWORK SPEED ANALYSIS</p>
+                <h3>Where speed exceeds the limit.</h3>
+            </div>
+            <span class="speed-tag">ROAD-WISE ASSESSMENT</span>
+        </div>
+
+        <div class="speed-summary-bar">
+            <div>
+                <span>ROADS WITHIN LIMIT</span>
+                <strong id="speed-bar-compliant">--</strong>
+            </div>
+            <div>
+                <span>ROADS ABOVE LIMIT</span>
+                <strong id="speed-bar-violations">--</strong>
+            </div>
+        </div>
+
+        <div class="speed-distribution">
+            <div id="speed-compliant-fill"></div>
+            <div id="speed-violation-fill"></div>
+        </div>
+
+        <div class="speed-table-wrap">
+            <table class="speed-table">
+                <thead>
+                    <tr>
+                        <th>ROAD</th>
+                        <th>LIMIT</th>
+                        <th>AVG. SPEED</th>
+                        <th>EXCESS</th>
+                        <th>ASSESSMENT</th>
+                    </tr>
+                </thead>
+                <tbody id="speed-road-list">
+                    <tr>
+                        <td colspan="5">Loading speed data...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <p class="speed-footnote">
+        SPEED ASSESSMENTS USE SYNTHETIC SAMPLE DATA AND ROAD-LEVEL AVERAGE SPEEDS.
+        THEY DO NOT REPRESENT INDIVIDUAL VEHICLE VIOLATION COUNTS OR LIVE TRAFFIC SENSOR DATA.
+    </p>
+</section>
+<section class="alert-centre-section" id="priority-alert-centre">
+    <div class="panel-heading">
+        <div>
+            <span class="eyebrow">08 / PRIORITY ALERT CENTRE</span>
+            <h2>Threats requiring attention.</h2>
+            <p class="section-description">
+                Automated alerts generated from the current road risk assessment.
+            </p>
+        </div>
+        <span class="panel-count" id="alert-total">00</span>
+    </div>
+
+    <div class="alert-metrics">
+        <div class="alert-metric">
+            <span>CRITICAL ALERTS</span>
+            <strong id="alert-critical">00</strong>
+        </div>
+        <div class="alert-metric">
+            <span>SPEED ALERTS</span>
+            <strong id="alert-speed">00</strong>
+        </div>
+        <div class="alert-metric">
+            <span>VISIBILITY ALERTS</span>
+            <strong id="alert-visibility">00</strong>
+        </div>
+        <div class="alert-metric">
+            <span>UNADDRESSED ROADS</span>
+            <strong id="alert-unaddressed">00</strong>
+        </div>
+    </div>
+
+    <div class="alert-toolbar">
+        <span class="eyebrow">DETECTED THREATS / LIVE ASSESSMENT</span>
+        <button type="button" class="text-action" id="refresh-alerts">
+            REFRESH ALERTS
+        </button>
+    </div>
+
+    <div id="alert-list" class="alert-list">
+        <p class="empty-state">Waiting for road intelligence...</p>
+    </div>
+
+    <p class="analytics-footnote">
+        Alerts are generated from synthetic sample road data and heuristic risk
+        assessments. They are not live sensor or emergency notifications.
+    </p>
+</section>
+<section class="intelligence-section" id="session-intelligence">
+            <div class="intelligence-heading">
+                <div>
+                    <p class="eyebrow">08 / SESSION INTELLIGENCE</p>
+                    <h2>The bigger <span>picture.</span></h2>
+                    <p class="intelligence-description">
+                        Historical analysis metrics across every recorded assessment.
+                    </p>
+                </div>
+                <div class="intelligence-live">
+                    <span></span> LIVE DATABASE METRICS
+                </div>
+            </div>
+
+            <div class="intelligence-metrics">
+                <article class="intelligence-card">
+                    <p>TOTAL ANALYSIS RUNS</p>
+                    <strong id="metric-runs">--</strong>
+                    <span>Recorded sessions</span>
+                </article>
+
+                <article class="intelligence-card">
+                    <p>ROAD ASSESSMENTS</p>
+                    <strong id="metric-assessments">--</strong>
+                    <span>Total records evaluated</span>
+                </article>
+
+                <article class="intelligence-card">
+                    <p>AVERAGE RISK SCORE</p>
+                    <strong id="metric-average">--</strong>
+                    <span>Across all assessments</span>
+                </article>
+
+                <article class="intelligence-card intelligence-card-alert">
+                    <p>HIGHEST-RISK ROAD</p>
+                    <strong id="metric-highest">--</strong>
+                    <span id="metric-highest-location">Awaiting data</span>
+                </article>
+            </div>
+
+            <div class="trend-panel">
+                <div class="trend-heading">
+                    <div>
+                        <p class="eyebrow">HISTORICAL PERFORMANCE</p>
+                        <h3>Average risk <span>trajectory.</span></h3>
+                    </div>
+                    <span class="trend-unit">RISK INDEX / 100</span>
+                </div>
+
+                <div id="risk-trend-chart" class="risk-trend-chart">
+                    <p class="trend-empty">Loading historical trend...</p>
+                </div>
+
+                <div class="trend-legend">
+                    <span><i></i> Average risk score per session</span>
+                    <span>Lower scores indicate lower assessed risk</span>
+                </div>
+            </div>
+        </section>
+        <section class="history-section">
+            <div class="history-heading">
+                <div>
+                    <p class="eyebrow">09 / RECORD ARCHIVE</p>
+                    <h2>Analysis <span>history.</span></h2>
+                    <p class="history-description">
+                        A chronological record of previous road risk assessments.
+                    </p>
+                </div>
+                <div class="history-controls">
+                    <label for="session-filter">VIEW ANALYSIS RUN</label>
+                    <select id="session-filter">
+                        <option value="">ALL SESSIONS</option>
+                    </select>
+                    <div class="history-status">
+                        <span></span> DATABASE CONNECTED
+                    </div>
+                </div>
+            </div>
+
+            <div class="history-table-wrap">
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>ROAD ID</th>
+                            <th>LOCATION</th>
+                            <th>RISK SCORE</th>
+                            <th>CLASSIFICATION</th>
+                            <th>ANALYSED AT</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-list">
+                        <tr>
+                            <td colspan="5">Loading analysis records...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <footer>
+            <span>SAFE//SIGNAL &#8212; ROAD SAFETY INTELLIGENCE</span>
+            <span>BUILT FOR SAFER INDIAN ROADS / 2026</span>
+        </footer>
+
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
